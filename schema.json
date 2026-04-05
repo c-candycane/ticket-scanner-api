@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReceiptData",
+  "description": "Fiş verisi formatı - görüntüden okunan bilgiler",
+  "type": "object",
+  "required": ["store", "items", "payment"],
+  "properties": {
+    "date": {
+      "type": ["string", "null"],
+      "description": "Tarih ve saat - YYYY-MM-DD HH:MM formatında"
+    },
+    "store": {
+      "type": "object",
+      "description": "Mağaza bilgileri",
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "Mağaza/firma adı"
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "Mağaza adresi"
+        },
+        "taxNumber": {
+          "type": ["string", "null"],
+          "description": "Vergi numarası (VKN/TCKN)"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "Satın alınan ürünler",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": ["string", "null"],
+            "description": "Ürün adı"
+          },
+          "quantity": {
+            "type": ["number", "null"],
+            "description": "Miktar",
+            "default": 1
+          },
+          "unitPrice": {
+            "type": ["number", "null"],
+            "description": "Birim fiyatı"
+          },
+          "total": {
+            "type": ["number", "null"],
+            "description": "Kalem toplam tutarı"
+          }
+        }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "description": "Ödeme bilgileri",
+      "properties": {
+        "subTotal": {
+          "type": ["number", "null"],
+          "description": "Ara toplam"
+        },
+        "taxRate": {
+          "type": ["number", "null"],
+          "description": "KDV oranı (örn: 0.08, 0.18)"
+        },
+        "taxAmount": {
+          "type": ["number", "null"],
+          "description": "KDV tutarı"
+        },
+        "total": {
+          "type": ["number", "null"],
+          "description": "Genel toplam"
+        },
+        "paymentType": {
+          "type": ["string", "null"],
+          "enum": ["Cash", "CreditCard", "DebitCard", "BankTransfer", "MobilePayment", null],
+          "description": "Ödeme yöntemi"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
